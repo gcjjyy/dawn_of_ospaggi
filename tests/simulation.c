@@ -42,7 +42,7 @@ static int tick(int keys)
     ++frames;
     RANGE(result,PLAYING,WON);
     RANGE(g.stage,0,STAGES-1);
-    RANGE(g.diff,0,2);
+    RANGE(g.diff,DIFF_VERY_EASY,DIFF_VERY_HARD);
     RANGE(g.t,1,29999);
     RANGE(g.x,12,307);
     if(!g.fall) RANGE(g.y,29,185);
@@ -58,7 +58,7 @@ static int tick(int keys)
     RANGE(g.kills,0,g.made);
     RANGE(g.score,0,INT32_MAX);
     RANGE(g.nf,0,MAXFOE);
-    RANGE(g.nb,0,g.diff?MAXBALL:26);
+    RANGE(g.nb,0,g.diff==DIFF_VERY_EASY?16:g.diff==DIFF_EASY?26:MAXBALL);
     RANGE(g.ns,0,MAXSHOT);
     RANGE(g.nd,0,MAXDROP);
     RANGE(g.nx,0,MAXFX);
@@ -217,7 +217,7 @@ static void long_fight(void)
  * and runs that never shoot. Continue after every actual loss. */
 static void random_flights(void)
 {
-    for(int stage=0;stage<STAGES;stage++) for(int diff=0;diff<=2;diff++){
+    for(int stage=0;stage<STAGES;stage++) for(int diff=DIFF_VERY_EASY;diff<=DIFF_VERY_HARD;diff++){
         int boss_seen=0,guard_seen=0;
         for(int run=0;run<10;run++){
             launch(stage,diff,0);
@@ -321,6 +321,32 @@ static void checkpoints(void)
     CHECK(!save_error && record.stage==6);
 }
 
+static void difficulties(void)
+{
+    static const int hp[]={6,6,5,4,3};
+    static const int bullets[]={16,26,MAXBALL,MAXBALL,MAXBALL};
+    static const int boss_hp[]={366,488,610,732,854};
+    CHECK(DIFF_EASY==0 && DIFF_NORMAL==1 && DIFF_HARD==2);
+    for(int i=0;i<DIFF_COUNT;i++){
+        int diff=DIFF_VERY_EASY+i;
+        launch(0,diff,0);
+        CHECK(g.hp==hp[i] && g.bombs==(i?3:4));
+        for(int j=0;j<MAXBALL;j++) emit(100,50,0,1,0);
+        CHECK(g.nb==bullets[i]);
+        revive();
+        CHECK(g.hp==hp[i] && !g.nb);
+        g.t=FIELD-1;
+        tick(0);
+        CHECK(g.bossmax==boss_hp[i]);
+        save_record(2);
+        reload_record();
+        CHECK(!save_error && record.stage==2 && record.diff==diff);
+        restore();
+        launch(record.stage-1,record.diff,1);
+        CHECK(g.diff==diff && g.stage==1);
+    }
+}
+
 int main(void)
 {
     movement_and_loot();
@@ -329,7 +355,8 @@ int main(void)
     long_fight();
     random_flights();
     checkpoints();
-    printf("PASS %u steps, 180 random flights, %u continues, %u random wins, 6 boss scripts, save recovery\n",
+    difficulties();
+    printf("PASS %u steps, 300 random flights, %u continues, %u random wins, 6 boss scripts, save recovery\n",
            frames,continues,victories);
     return 0;
 }

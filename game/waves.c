@@ -57,8 +57,8 @@ void formation(void)
     k=f/14;
     /* Late flanking pairs punish camping behind a column of missiles.
      * Lighter escort traffic leaves the opening and miniboss readable. */
-    if(block>=2 && block<23 && (block<9 || block>12) &&
-       ((block+g.stage)%2==0 || g.diff==2) && f==61){
+    if(g.diff!=DIFF_VERY_EASY && block>=2 && block<23 && (block<9 || block>12) &&
+       ((block+g.stage)%2==0 || g.diff>=DIFF_HARD) && f==61){
         spawn(DART,0,50,3,0,-1);
         spawn(DART,320,50,-3,0,-1);
     }
@@ -246,7 +246,7 @@ void advance(void)
         switch(e->kind){
         case DRONE:
             e->y+=2; e->x=e->base+wave[a&63]*e->mode/2;
-            if(a==29 && (g.diff==2 || ((e->base+g.stage)&1))) aim(x,y,1,s);
+            if(a==29 && (g.diff>=DIFF_HARD || ((e->base+g.stage)&1))) aim(x,y,1,s);
             break;
         case FIGHTER:
             e->x+=e->vx;
@@ -256,7 +256,7 @@ void advance(void)
             break;
         case DART:
             e->x+=e->vx; e->y+=1;
-            if(a==30 && g.diff>0) emit(x,y,e->vx*3,s,1);
+            if(a==30 && g.diff>=DIFF_NORMAL) emit(x,y,e->vx*3,s,1);
             break;
         case BOMBER:
         case ELITE:

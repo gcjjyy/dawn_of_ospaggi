@@ -21,7 +21,8 @@ static int read_one(const char *name)
     if(!f) return 0;
     ok=fread(&p,1,sizeof p,f)==sizeof p;
     fclose(f);
-    if(!ok || check(&p)!=p.checksum || p.stage>6 || p.diff>2 ||
+    if(!ok || check(&p)!=p.checksum || p.stage>STAGES ||
+       p.diff<DIFF_VERY_EASY || p.diff>DIFF_VERY_HARD ||
        p.gun>2 || p.level>4 || p.missiles>2 || p.hp>6 || p.bombs>5 ||
        (p.stage && (!p.hp || !p.level || p.stage<2)) || p.charge>31 || p.score<0 || p.best<0) return 0;
     record=p;return 1;
@@ -44,7 +45,7 @@ void save_record(int next)
     else if(!next) return;
     if(next){
         record.stage=(unsigned char)next;
-        record.score=g.score;record.diff=(unsigned char)g.diff;
+        record.score=g.score;record.diff=(signed char)g.diff;
         record.gun=(unsigned char)g.weapon;record.level=(unsigned char)g.level;
         record.missiles=(unsigned char)g.missiles;
         record.hp=(unsigned char)g.hp;record.bombs=(unsigned char)g.bombs;

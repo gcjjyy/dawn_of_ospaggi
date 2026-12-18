@@ -19,7 +19,17 @@
 - **Linux**에서는 이 폴더에서 `./run.sh`를 실행한다. 시스템의 DOSBox 또는 `~/.cache/pckid/dosbox`를 사용한다. 직접 지정하려면 `DOSBOX=/path/to/dosbox ./run.sh`를 쓴다.
 - **DOSBox**에서 수동으로 실행하려면 `dist`를 C 드라이브로 마운트하고 `C:`에서 `DAWN`을 실행한다. 권장값은 386, normal 코어, 고정 3000 cycles, frameskip 0, VGA, Sound Blaster 16과 OPL3이다. [설정 파일](dosbox.conf)에 이 값이 들어 있다. 실제 DOS에서는 386 이상과 VGA가 필요하다. 한글 드라이버나 DOS 익스텐더는 필요 없다.
 
-실행할 때마다 제작사 로고를 한 번 표시한다. Enter로 넘길 수 있다. 타이틀 화면의 **DIFFICULTY**에서 방향키로 난이도를 바꾼다. 기본값은 **NORMAL (ARCADE)**이다. 처음이라면 **EASY (CADET)**, 빠른 탄과 증원 편대에 도전하려면 **HARD (ACE)**를 권한다.
+실행할 때마다 제작사 로고를 한 번 표시한다. Enter로 넘길 수 있다. 타이틀 화면에서 방향키로 **DIFFICULTY**를 바꾸고 Enter로 출격한다. 기본값은 **3/5 NORMAL (ARCADE)**이다. 이어하기는 저장된 난이도를 그대로 사용한다.
+
+| 단계 | 난이도 | 시작 HP | 시작 폭탄 | 화면에 동시에 나오는 적탄 상한 | 보스 체력 |
+|---|---|---:|---:|---:|---:|
+| 1/5 | VERY EASY (ROOKIE) | 6 | 4 | 16 | 60% |
+| 2/5 | EASY (CADET) | 6 | 3 | 26 | 80% |
+| 3/5 | NORMAL (ARCADE) | 5 | 3 | 50 | 100% |
+| 4/5 | HARD (ACE) | 4 | 3 | 50 | 120% |
+| 5/5 | VERY HARD (ELITE) | 3 | 3 | 50 | 140% |
+
+처음이라면 측면 증원 편대가 없는 VERY EASY로 시작해 보자. 난이도가 높아질수록 일반 적과 보스의 주요 탄이 빨라진다. 보스 체력은 같은 작전의 NORMAL 기준이다.
 
 | 키 | 기능 |
 |---|---|
@@ -137,7 +147,7 @@ python3 tools/release.py
 ```
 
 - `./build.sh code`는 기존 그래픽과 악보를 두고 글꼴, 짧은 스프라이트 출력 코드와 실행 파일을 다시 만든다. 전투 규칙을 바꾼 뒤에는 전체 빌드로 `DEMO.KEY`도 갱신한다.
-- `tests/check.sh`는 무작위 비행 180회, 장기 보스전, 저장 손상과 복구, VGM 반복, 입력 재현성, 그래픽 규격을 검사한다.
+- `tests/check.sh`는 5단계 난이도별 저장과 복원, 무작위 비행 300회, 장기 보스전, 저장 손상과 복구, VGM 반복, 입력 재현성, 그래픽 규격을 검사한다.
 - `./run.sh test`는 별도 디렉터리에서 실제 DOS 실행 파일로 전투 전 프레임을 그린다. 일반 속도로 약 9분 걸린다. `quick`은 전체 입력을 처리하면서 짧은 구간만 그린다. 양쪽 모두 `build/check/RESULT.TXT`와 VGA 캡처를 남기고, [검사 스크립트](tests/dos.py)가 캡처에 초상 네 가지와 대화 19쪽이 실제로 나오는지 확인한다. `python3 tools/captures.py`로 PNG를 만들 수 있다.
 - `python3 tools/release.py`는 실행용 `DAWN.ZIP`과 소스 및 제작 자료용 `DAWN-SOURCE.zip`을 만든다. 소스 압축에는 별도로 제공되는 MP4 영상을 제외하고 실행판과 빌드 도구를 함께 넣는다.
 

@@ -113,7 +113,7 @@ int main(void)
 {
     int total=0;
     for(int stage=0;stage<STAGES;++stage){
-        launch(stage,1,stage!=0);
+        launch(stage,DIFF_NORMAL,stage!=0);
         int state=PLAYING,key=0,bombs=0,last_bomb=-540,n=0;
         int active[3]={0};
         while(state==PLAYING && total<LIMIT){

@@ -8,7 +8,9 @@ VGA / frameskip=0 / SB16 with OPL3 or AdLib OPL2
 
 TITLE
   Enter        Start a new campaign
-  Arrows       Set difficulty to EASY (CADET), NORMAL (ARCADE) or HARD (ACE)
+  Arrows       Select difficulty from 1/5 to 5/5 (default 3/5)
+               VERY EASY (ROOKIE), EASY (CADET), NORMAL (ARCADE),
+               HARD (ACE), VERY HARD (ELITE)
   C            Resume from the last stage checkpoint
   F1           Manual
   F2           Select any stage for practice

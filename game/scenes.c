@@ -8,7 +8,9 @@
 #include "scenes.h"
 
 const char *areas[]={"TIDAL GATE","VERDANT VAULT","DUST FRONT","NIGHT CIRCUIT","DEAD ORBIT","SOL CATHEDRAL"};
-static const char *levels[]={"EASY (CADET)","NORMAL (ARCADE)","HARD (ACE)"};
+static const char *levels[DIFF_COUNT]={
+    "VERY EASY (ROOKIE)","EASY (CADET)","NORMAL (ARCADE)","HARD (ACE)","VERY HARD (ELITE)"
+};
 
 void logo_tick(unsigned t)
 {
@@ -25,8 +27,8 @@ int screen_title(int saved,long best,int problem)
     char buf[40];
     if(!backdrop("TITLE.VGA")) return 0;
     center(75,133,4,"PRESS ENTER");
-    center(75,149,3,"DIFFICULTY");
-    center(75,162,12,"<                 >");
+    label(30,149,3,"DIFFICULTY");
+    center(75,162,12,"<                    >");
     if(problem) center(238,149,5,"SAVE ERROR");
     else if(saved){
         sprintf(buf,"C  CONTINUE ST %02d",saved);
@@ -43,12 +45,16 @@ int screen_title(int saved,long best,int problem)
 void title_tick(unsigned t,int diff)
 {
     static const int glints[][2]={{33,12},{172,32},{9,73},{194,67},{93,18}};
+    int index=diff-DIFF_VERY_EASY;
     int i=(t/24)%5;
     int n=(int)(t%24);
     if(n<14) shine(glints[i][0],glints[i][1],7-abs(n-7));
     i=wave[t&63]/8;
     display(33+i,133,">"); display(111-i,133,"<");
-    display(75-3*strlen(levels[diff]),162,levels[diff]);
+    number(102,149,1,index+1);
+    display(108,149,"/");
+    number(114,149,1,DIFF_COUNT);
+    display(75-3*strlen(levels[index]),162,levels[index]);
     if((t&63)<40){
         box(frame,46,144,58,1,13);
         box(frame,46+(t&63),144,19,1,3);

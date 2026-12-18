@@ -7,6 +7,9 @@
 #define MAXSHOT 36
 #define MAXDROP 9
 #define MAXFX 22
+/* Keep the original three difficulty values in saves and combat formulas. */
+enum { DIFF_VERY_EASY=-1,DIFF_EASY,DIFF_NORMAL,DIFF_HARD,DIFF_VERY_HARD };
+#define DIFF_COUNT (DIFF_VERY_HARD-DIFF_VERY_EASY+1)
 enum { GO_L=1,GO_R=2,GO_U=4,GO_D=8,FIRE=16,BOMB=32,FOCUS=64 };
 enum { WIDE,LASER,PLASMA,NUKE,ARMOR,MEDAL,ROCKET };
 enum { DRONE,FIGHTER,DART,BOMBER,GUN,MINE,ELITE,GUARD,BOSS };

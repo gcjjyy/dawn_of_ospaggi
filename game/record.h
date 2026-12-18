@@ -2,7 +2,9 @@
 #define RECORD_H
 typedef struct {
     long best,score;
-    unsigned char stage,diff,gun,level,missiles,hp,bombs,charge;
+    unsigned char stage;
+    signed char diff;
+    unsigned char gun,level,missiles,hp,bombs,charge;
     unsigned checksum;
 } Record;
 extern Record record;

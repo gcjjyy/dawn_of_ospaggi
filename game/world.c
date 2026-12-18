@@ -11,12 +11,12 @@ static int clamp(int v,int lo,int hi)
 }
 void revive(void)
 {
-    g.hp=6-g.diff;
+    g.hp=g.diff==DIFF_VERY_EASY?6:6-g.diff;
     g.inv=105;
     g.death=g.nb=g.beam=g.combo=g.chain=0;
     g.x=160; g.y=165;
     g.level=3;g.missiles=1;
-    g.bombs=3;
+    g.bombs=g.diff==DIFF_VERY_EASY?4:3;
     g.score=0;
 }
 void launch(int stage,int diff,int carry)
@@ -29,7 +29,7 @@ void launch(int stage,int diff,int carry)
     g.inv=52;
     if(carry){
         g.weapon=gun;g.level=level;g.missiles=missiles;
-        g.hp=clamp(hp+1,4,6);g.bombs=clamp(bombs+1,2,5);
+        g.hp=clamp(hp+1,diff==DIFF_VERY_HARD?3:4,6);g.bombs=clamp(bombs+1,2,5);
         g.score=score;g.charge=charge;
     }else{
         g.level=stage?3:2;g.missiles=stage?1:0;
@@ -58,7 +58,8 @@ void scatter(int x,int y,int item)
 void emit(int x,int y,int vx,int vy,int kind)
 {
     Ball *b;
-    if(g.nb==MAXBALL || g.bomb || y>195 || (g.diff==0 && g.nb>=26)) return;
+    if(g.nb==MAXBALL || g.bomb || y>195) return;
+    if(g.diff<=DIFF_EASY && g.nb>=(g.diff==DIFF_EASY?26:16)) return;
     b=&g.ball[g.nb++];
     b->x=x*16; b->y=y*16; b->kind=kind;
     b->vx=vx; b->vy=vy; b->graze=0;

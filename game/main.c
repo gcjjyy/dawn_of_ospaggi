@@ -12,7 +12,7 @@
 #include "radio.h"
 
 enum { LOGO,TITLE,GUIDE,MUSIC,SELECT,RADIO,BRIEF,FLIGHT,PAUSE,DOWNED,CLEAR,ENDING };
-static int state,quit,error,muted,diff=1,selected,track,part,practice;
+static int state,quit,error,muted,diff=DIFF_NORMAL,selected,track,part,practice;
 static unsigned elapsed,last,extra[6];
 static int demo,test,quick,chapter,page,continuous;
 static Byte tape[22000];
@@ -56,7 +56,7 @@ static void radio(int stage)
 }
 static void travel(int stage,int carry)
 {
-    launch(stage,demo?1:diff,carry);
+    launch(stage,demo?DIFF_NORMAL:diff,carry);
     radio(stage);
 }
 static void take_off(void)
@@ -105,7 +105,9 @@ static void menu(void)
 {
     int d=direction();
     if(d){
-        diff=(diff+3+d)%3;
+        diff+=d;
+        if(diff<DIFF_VERY_EASY) diff=DIFF_VERY_HARD;
+        if(diff>DIFF_VERY_HARD) diff=DIFF_VERY_EASY;
         sfx(S_SELECT);
     }
     title_tick(elapsed,diff);
