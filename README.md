@@ -19,7 +19,7 @@
 - **Linux**에서는 이 폴더에서 `./run.sh`를 실행한다. 시스템의 DOSBox 또는 `~/.cache/pckid/dosbox`를 사용한다. 직접 지정하려면 `DOSBOX=/path/to/dosbox ./run.sh`를 쓴다.
 - **DOSBox**에서 수동으로 실행하려면 `dist`를 C 드라이브로 마운트하고 `C:`에서 `DAWN`을 실행한다. 권장값은 386, normal 코어, 고정 3000 cycles, frameskip 0, VGA, Sound Blaster 16과 OPL3이다. [설정 파일](dosbox.conf)에 이 값이 들어 있다. 실제 DOS에서는 386 이상과 VGA가 필요하다. 한글 드라이버나 DOS 익스텐더는 필요 없다.
 
-실행할 때마다 제작사 로고를 한 번 표시한다. Enter로 넘길 수 있다. 난이도는 타이틀의 방향키로 선택한다. 처음이라면 CADET, 기본은 ARCADE, 빠른 탄과 증원 편대에 도전하려면 ACE를 권한다.
+실행할 때마다 제작사 로고를 한 번 표시한다. Enter로 넘길 수 있다. 타이틀 화면의 **DIFFICULTY**에서 방향키로 난이도를 바꾼다. 기본값은 **NORMAL (ARCADE)**이다. 처음이라면 **EASY (CADET)**, 빠른 탄과 증원 편대에 도전하려면 **HARD (ACE)**를 권한다.
 
 | 키 | 기능 |
 |---|---|

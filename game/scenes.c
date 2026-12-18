@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include "art.h"
 #include "print.h"
 #include "world.h"
@@ -7,7 +8,7 @@
 #include "scenes.h"
 
 const char *areas[]={"TIDAL GATE","VERDANT VAULT","DUST FRONT","NIGHT CIRCUIT","DEAD ORBIT","SOL CATHEDRAL"};
-static const char *levels[]={"CADET","ARCADE","ACE"};
+static const char *levels[]={"EASY (CADET)","NORMAL (ARCADE)","HARD (ACE)"};
 
 void logo_tick(unsigned t)
 {
@@ -24,7 +25,8 @@ int screen_title(int saved,long best,int problem)
     char buf[40];
     if(!backdrop("TITLE.VGA")) return 0;
     center(75,133,4,"PRESS ENTER");
-    center(75,162,12,"<          >");
+    center(75,149,3,"DIFFICULTY");
+    center(75,162,12,"<                 >");
     if(problem) center(238,149,5,"SAVE ERROR");
     else if(saved){
         sprintf(buf,"C  CONTINUE ST %02d",saved);
@@ -46,7 +48,7 @@ void title_tick(unsigned t,int diff)
     if(n<14) shine(glints[i][0],glints[i][1],7-abs(n-7));
     i=wave[t&63]/8;
     display(33+i,133,">"); display(111-i,133,"<");
-    display(diff==1?57:diff==2?66:60,162,levels[diff]);
+    display(75-3*strlen(levels[diff]),162,levels[diff]);
     if((t&63)<40){
         box(frame,46,144,58,1,13);
         box(frame,46+(t&63),144,19,1,3);
