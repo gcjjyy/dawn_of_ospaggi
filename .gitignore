@@ -1,0 +1,9 @@
+build/
+*.SAV
+*.BAK
+*.NEW
+*.ERR
+__pycache__/
+/DAWN-SOURCE.zip
+/dist/RESULT.TXT
+/dist/*.RAW

@@ -1,0 +1,9 @@
+dist/** binary
+*.ZIP binary
+*.BIN binary
+*.FNT binary
+*.vgm binary
+*.png binary
+*.mp4 binary
+*.sh text eol=lf
+*.TXT -text whitespace=cr-at-eol
